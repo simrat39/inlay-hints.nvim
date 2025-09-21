@@ -16,12 +16,8 @@ local function get_params(client, bufnr)
   }
 
   local line_count = vim.api.nvim_buf_line_count(bufnr) - 1
-  local last_line = vim.api.nvim_buf_get_lines(
-    bufnr,
-    line_count,
-    line_count + 1,
-    true
-  )
+  local last_line =
+    vim.api.nvim_buf_get_lines(bufnr, line_count, line_count + 1, true)
 
   params["range"]["end"]["line"] = line_count
   params["range"]["end"]["character"] = vim.lsp.util.character_offset(
@@ -35,7 +31,7 @@ local function get_params(client, bufnr)
 end
 
 function M.adapt_request(client, bufnr, callback)
-  client.request(
+  client:request(
     "textDocument/inlayHint",
     get_params(client, bufnr),
     callback,
